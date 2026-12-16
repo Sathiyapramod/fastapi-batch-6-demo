@@ -1,10 +1,16 @@
 from fastapi import FastAPI
 from routers.jobs import jobs_router
-from schema.companies import CompanySchema
+from routers.students import students_router
+from database import Base
+from database import engine
+
+Base.metadata.create_all(bind=engine)
+
 
 # creating my new server
 app = FastAPI()
 app.include_router(jobs_router)
+app.include_router(students_router)
 
 
 # testing the API
