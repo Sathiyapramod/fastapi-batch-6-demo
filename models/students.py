@@ -18,5 +18,4 @@ id -> int primary key
 student_name
 email
 phone
-
 """
